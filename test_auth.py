@@ -1,0 +1,1 @@
+web: python -c "import sys,os; open('/app/.venv/lib/'+[x for x in os.listdir('/app/.venv/lib') if x.startswith('python')][0]+'/site-packages/lamlibaas.pth','w').write('/app\n')" && python manage.py migrate --noinput && gunicorn lamlibaas_api.wsgi --pythonpath /app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
